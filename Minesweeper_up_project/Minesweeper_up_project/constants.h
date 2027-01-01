@@ -35,7 +35,7 @@ const char CMD_HELPER = 'H';
 
 const char HIDDEN_SQUARE_CHAR = '#';
 const char FLAGED_SQUARE_CHAR = '!';
-const char BOMB_CHAR = '*';
+const char MINE_CHAR = '*';
 
 const int NEIGHBOURS_OF_SQUARE = 8;
 const int NEIGBOUR_DELTA_ROW[] = { -1,-1,-1,0,0,1,1,1 }; 
