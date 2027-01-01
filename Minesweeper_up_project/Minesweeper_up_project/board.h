@@ -21,3 +21,5 @@ void freeBoard(int**& board, int rows);
 
 bool isInsideTheBoard(int row, int col, int rows, int cols);
 void placeMines(int** valuesBoard, int rows, int cols, int minesCount);
+static int countAdjacentMines(int** valuesBoard, int row, int col, int rows, int cols);
+void calculateAdjacentNumbers(int** valuesBoard, int rows, int cols);

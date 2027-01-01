@@ -73,3 +73,33 @@ void placeMines(int** valuesBoard, int rows, int cols, int minesCount)
 		}
 	}
 }
+
+static int countAdjacentMines(int** valuesBoard, int row, int col, int rows, int cols)  //Използвам static, защото тази функция се използва само в този файл
+{
+	int minesAround = 0;
+	for (int i = 0; i < NEIGHBOURS_OF_SQUARE; i++)
+	{
+		int nr = row + NEIGBOUR_DELTA_ROW[i];
+		int nc = col + NEIGHBOUR_DELTA_COL[i];
+		// Тук запазвам координатите на всички съседи на дадената клетката
+
+		if (isInsideTheBoard(nr, nc, rows, cols) && valuesBoard[nr][nc] == MINE_VALUE)
+		{
+			minesAround++;
+		}
+	}
+}
+
+void calculateAdjacentNumbers(int** valuesBoard, int rows, int cols)
+{
+	for (int i = 0; i < rows; i++)
+	{
+		for (int j = 0; j < cols; j++)
+		{
+			if (valuesBoard[i][j] != MINE_VALUE)
+			{
+				valuesBoard[i][j] = countAdjacentMines(valuesBoard, i, j, rows, cols);
+			}
+		}
+	}
+}

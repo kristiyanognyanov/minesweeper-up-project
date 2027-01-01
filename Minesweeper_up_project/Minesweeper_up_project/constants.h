@@ -38,7 +38,8 @@ const char FLAGED_SQUARE_CHAR = '!';
 const char BOMB_CHAR = '*';
 
 const int NEIGHBOURS_OF_SQUARE = 8;
-const int NEIGBOUR_DELTA_ROW[] = { -1,-1,-1,0,0,1,1,1 };
+const int NEIGBOUR_DELTA_ROW[] = { -1,-1,-1,0,0,1,1,1 }; 
 const int NEIGHBOUR_DELTA_COL[] = { -1,0,1,-1,1,-1,0,1 };
+// Тези масиви са нужни за преброяването на бомбите около една клетка
 
 const char CLEAR_CONSOLE_SEQ[] = "\033[2J\033[1;1H";
