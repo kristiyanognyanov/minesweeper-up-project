@@ -45,3 +45,37 @@ static char getCellSymbol(int value, int state, bool revealAll)
 	
 	return static_cast<char>('0' + value);
 }
+
+static void printColumnHeaders(int cols)
+{
+	std::cout << "    ";
+	for (int c = 0; c < cols; c++)
+	{
+		std::cout << std::setw(3) << c;
+	}
+	std::cout << "\n";
+
+	std::cout << "   +";
+	for (int c = 0; c < cols; c++)
+	{
+		std::cout << "---";
+	}
+	std::cout << "\n";
+}
+
+void printBoard(int** valuesBoard, int** stateBoard, int rows, int cols, int remainingFlags, bool revealAll)
+{
+	std::cout << "Reaminig flags: " << remainingFlags << "\n\n";
+	printColumnHeaders(cols);
+
+	for (int i = 0; i < rows; i++)
+	{
+		std::cout << std::setw(2) << i << " |";
+		for (int j = 0; j < cols; j++)
+		{
+			char symbol = getCellSymbol(valuesBoard[i][j], stateBoard[i][j], revealAll);
+			std::cout << ' ' << symbol << ' ';
+		}
+		std::cout << "\n";
+	}
+}
