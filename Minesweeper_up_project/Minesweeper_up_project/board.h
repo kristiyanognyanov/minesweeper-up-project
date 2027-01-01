@@ -16,7 +16,7 @@
 
 #pragma once
 
-int** aloocateBoard(int rows, int cols, int initialValue);
+int** allocateBoard(int rows, int cols, int initialValue);
 void freeBoard(int**& board, int rows);
 
 bool isInsideTheBoard(int row, int col, int rows, int cols);

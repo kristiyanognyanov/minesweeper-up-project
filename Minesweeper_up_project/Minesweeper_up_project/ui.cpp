@@ -65,7 +65,7 @@ static void printColumnHeaders(int cols)
 
 void printBoard(int** valuesBoard, int** stateBoard, int rows, int cols, int remainingFlags, bool revealAll)
 {
-	std::cout << "Reaminig flags: " << remainingFlags << "\n\n";
+	std::cout << "Remainig flags: " << remainingFlags << "\n\n";
 	printColumnHeaders(cols);
 
 	for (int i = 0; i < rows; i++)

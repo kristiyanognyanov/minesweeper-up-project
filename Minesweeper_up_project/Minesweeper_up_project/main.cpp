@@ -14,8 +14,30 @@
 */
 
 #include <iostream>
+#include <cstdlib>
+#include "constants.h" 
+#include "board.h" 
+#include "ui.h"
 
 int main()
 {
-    std::cout << "Hello World!\n";
+	std::srand(static_cast<unsigned int>(std::time(nullptr)));
+
+	int rows = 8;
+	int cols = 10;
+	int minesCount = 12;
+
+	int** valuesBoard = allocateBoard(rows, cols, EMPTY_SQUARE_VALUE); 
+	int** stateBoard = allocateBoard(rows, cols, HIDDEN_SQUARE_CHAR);
+	
+	placeMines(valuesBoard, rows, cols, minesCount);
+	calculateAdjacentNumbers(valuesBoard, rows, cols);
+	
+	clearConsole();
+	printBoard(valuesBoard, stateBoard, rows, cols, minesCount, true);
+	
+	freeBoard(valuesBoard, rows);
+	freeBoard(stateBoard, rows);
+	
+	return 0;
 }

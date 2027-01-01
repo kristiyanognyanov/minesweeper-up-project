@@ -18,7 +18,7 @@
 #include "constants.h"
 #include <cstdlib>
 
-int** aloocateBoard(int rows, int cols, int initialValue)
+int** allocateBoard(int rows, int cols, int initialValue)
 {
 	int** board = new int* [rows];
 	for (int i = 0; i < rows; i++)
@@ -50,7 +50,7 @@ void freeBoard(int**& board, int rows)
 
 bool isInsideTheBoard(int row, int col, int rows, int cols)
 {
-	if (row > 0 && row < rows && col > 0 && col < cols)
+	if (row >= 0 && row < rows && col >= 0 && col < cols)
 	{
 		return true;
 	}
@@ -88,6 +88,8 @@ static int countAdjacentMines(int** valuesBoard, int row, int col, int rows, int
 			minesAround++;
 		}
 	}
+
+	return minesAround;
 }
 
 void calculateAdjacentNumbers(int** valuesBoard, int rows, int cols)
