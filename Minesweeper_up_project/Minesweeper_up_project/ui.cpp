@@ -79,3 +79,19 @@ void printBoard(int** valuesBoard, int** stateBoard, int rows, int cols, int rem
 		std::cout << "\n";
 	}
 }
+
+static int readValidatedInt(const char* prompt, int minValue, int maxValue)
+{
+	int value = 0;
+	while (true)
+	{
+		std::cout << prompt; //Указание за потребителя какво да въведе
+		if (std::cin >> value && value >= minValue && value <= maxValue)
+		{
+			return value;
+		}
+		std::cin.clear();
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Чистим невалидните входни данни
+		std::cout << "Invalid imput, please enter a number between " << minValue << " and " << maxValue << "\n";
+	}
+}
