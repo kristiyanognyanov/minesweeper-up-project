@@ -19,7 +19,7 @@
 const int MIN_SIZE = 2;
 const int MAX_SIZE = 20;
 
-const int MIN_BOMB_AMOUNT = 1;
+const int MIN_MINES_AMOUNT = 1;
 const int MINE_VALUE = -1;
 const int EMPTY_SQUARE_VALUE = 0;
 

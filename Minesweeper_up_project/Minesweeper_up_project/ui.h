@@ -18,3 +18,6 @@
 
 void clearConsole();
 void printBoard(int** valuesBoard, int** stateBoard, int rows, int cols, int remainingFlags, bool reviewAll);
+void readBoardSetup(int& rows, int& cols, int& minesCount);
+char readActionCommand();
+void readCoordinates(int& row, int& col, int rows, int cols);

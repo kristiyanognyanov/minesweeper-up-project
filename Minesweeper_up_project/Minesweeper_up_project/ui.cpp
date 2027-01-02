@@ -15,6 +15,7 @@
 
 #include "ui.h"
 #include "constants.h"
+#include "board.h"
 #include <iostream>
 #include <iomanip>
 
@@ -93,5 +94,48 @@ static int readValidatedInt(const char* prompt, int minValue, int maxValue)
 		std::cin.clear();
 		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // Чистим невалидните входни данни
 		std::cout << "Invalid imput, please enter a number between " << minValue << " and " << maxValue << "\n";
+	}
+}
+
+void readBoardSetup(int& rows, int& cols, int& minesCount) // Приема размерността на дъската и броя на мините
+{
+	rows = readValidatedInt("Enter rows (min 2): ", MIN_SIZE, MAX_SIZE);
+	cols = readValidatedInt("Enter cols (min 2): ", MIN_SIZE, MAX_SIZE);
+
+	int maxMines = rows * cols - 1;;
+	minesCount = readValidatedInt("Enter mines count (min 1): ", MIN_MINES_AMOUNT, maxMines);
+}
+
+char readActionCommand()
+{
+	char cmd = '\0';
+	while (true)
+	{
+		std::cout << "Action ([O]pen, [F]lag, [R]estart, [Q]uit): ";
+		if (std::cin >> cmd)
+		{
+			if (cmd == CMD_OPEN_SQUARE || cmd == CMD_FLAG_SQUARE || cmd == CMD_QUIT || cmd == CMD_RESTART)
+			{
+				return cmd;
+			}
+		}
+		std::cin.clear();
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+		std::cout << "Invalid command, try again\n";
+	}
+}
+
+void readCoordinates(int& row, int& col, int rows, int cols)
+{
+	while (true)
+	{
+		std::cout << "Enter row and col: ";
+		if (std::cin >> row >> col && isInsideTheBoard(row, col, rows, cols))
+		{
+			return;
+		}
+		std::cin.clear();
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+		std::cout << "Invalid coordinates, must be inside (0 - " << (rows - 1) << ") (0 - " << (cols - 1) << ") \n";
 	}
 }
